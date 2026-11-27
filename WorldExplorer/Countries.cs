@@ -1,4 +1,7 @@
-﻿namespace WorldExplorer
+﻿// This class will represent data taken from an external JSON country list
+// Source: https://raw.githubusercontent.com/DonH-ITS/jsonfiles/main/countries-2026.json
+
+namespace WorldExplorer
 {
     public class Name
     {

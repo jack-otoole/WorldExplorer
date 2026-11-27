@@ -5,6 +5,7 @@
              Title="Home">
     <ScrollView>
         <VerticalStackLayout>
+            <!-- LOGO -->
             <Label
                 Text="Welcome to"
                 HorizontalTextAlignment="Center"
@@ -19,6 +20,8 @@
                 FontSize="30"
                 HorizontalTextAlignment="Center"
                 Margin="0,0,0,30"/>
+            
+            <!-- CONTROLS -->
             <Button
                 Text="List of Countries"
                 Margin="50,0,50,30"/>
