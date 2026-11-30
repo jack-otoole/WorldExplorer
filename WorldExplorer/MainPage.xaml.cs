@@ -7,6 +7,7 @@
             InitializeComponent();
         }
 
+        // Create CountryViewModel object
         private CountryViewModel _viewModel = new CountryViewModel();
     }
 }
