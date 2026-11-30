@@ -6,5 +6,7 @@
         {
             InitializeComponent();
         }
+
+        private CountryViewModel _viewModel = new CountryViewModel();
     }
 }
