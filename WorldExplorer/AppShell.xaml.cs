@@ -8,6 +8,9 @@
 
             // Register other pages to Shell
             Routing.RegisterRoute(nameof(ListOfCountries), typeof(ListOfCountries));
+            Routing.RegisterRoute(nameof(CompareCountries), typeof(CompareCountries));
+            Routing.RegisterRoute(nameof(FavouriteCountries), typeof(FavouriteCountries));
+            Routing.RegisterRoute(nameof(CountryQuiz), typeof(CountryQuiz));
         }
     }
 }

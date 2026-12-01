@@ -24,16 +24,19 @@
             <!-- CONTROLS -->
             <Button
                 Text="List of Countries"
-                Clicked="OnNavigateButtonClicked"
+                Clicked="ListOfCountriesButtonClicked"
                 Margin="50,0,50,30"/>
             <Button
                 Text="Compare Countries"
+                Clicked="CompareCountriesButtonClicked"
                 Margin="50,0,50,30"/>
             <Button
                 Text="Favourite Countries"
+                Clicked="FavouriteCountriesButtonClicked"
                 Margin="50,0,50,30"/>
             <Button
                 Text="Country Quiz"
+                Clicked="CountryQuizButtonClicked"
                 Margin="50,0,50,30"/>
         </VerticalStackLayout>
     </ScrollView>
