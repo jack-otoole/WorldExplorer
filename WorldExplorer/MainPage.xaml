@@ -24,6 +24,7 @@
             <!-- CONTROLS -->
             <Button
                 Text="List of Countries"
+                Clicked="OnNavigateButtonClicked"
                 Margin="50,0,50,30"/>
             <Button
                 Text="Compare Countries"
