@@ -5,4 +5,13 @@
              Title="Country Quiz">
     <Label Text="This is the Country Quiz page. Content will be added soon, this is just here to test navigation at the minute"
            HorizontalTextAlignment="Center"/>
+
+    <!--
+        This page will initiate a 10 question quiz, possible questions include:
+            - User is given a flag, and must guess the country it belongs to
+            - User is given a country, and must identify its flag
+            - User is given a country, and must guess its capital city
+            - User is given a country, and must guess (at least one of) the currency it uses
+            - User is asked which country in a continent is the largest in size, or has the largest population
+    -->
 </ContentPage>

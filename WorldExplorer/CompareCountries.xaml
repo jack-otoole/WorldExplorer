@@ -5,4 +5,10 @@
              Title="Compare Countries">
     <Label Text="This is the Compare Countries page. Content will be added soon, this is just here to test navigation at the minute"
            HorizontalTextAlignment="Center"/>
+
+    <!--
+    Once this page is finished, it should:
+        - Display two grids together, containing a different country each, which the user can also change via a dropdown button
+    -->
+    
 </ContentPage>

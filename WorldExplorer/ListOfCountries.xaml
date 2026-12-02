@@ -5,4 +5,14 @@
              Title="List of Countries">
     <Label Text="This is the List of Countries page. Content will be added soon, this is just here to test navigation at the minute"
            HorizontalTextAlignment="Center"/>
+    
+    <!--
+    Once this page is finished, it should:
+        - Display a horizontal scrollable list of countries, containing the flag and the country name
+        - Allow a search function, so the user can search up a specific country
+        - Include filters, e.g. the a European country filter that only displays countries in Europe
+        - When a country is selected, it should display a full screen detail page for the selected country
+        - Allow users to favourite a country, which will then be stored in Favourite Countries
+    -->
+    
 </ContentPage>

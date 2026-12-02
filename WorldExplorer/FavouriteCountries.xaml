@@ -5,4 +5,11 @@
              Title="Favourite Countries">
     <Label Text="This is the Favourite Countries page. Content will be added soon, this is just here to test navigation at the minute"
            HorizontalTextAlignment="Center"/>
+
+    <!--
+    Once this page is finished, it should:
+        - Display a horizontal scrollable list of countries very similar to List of Countries
+        - When a country is selected, it should display a full screen detail page for the selected country
+    -->
+    
 </ContentPage>
