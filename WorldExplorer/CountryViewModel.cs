@@ -11,6 +11,10 @@ namespace WorldExplorer
         public event PropertyChangedEventHandler PropertyChanged;
         private static readonly HttpClient _httpClient = new HttpClient();
 
+        // Create string LibraryUrl and Command LoadLibraryCommand
+        private const string LibraryUrl = "https://raw.githubusercontent.com/DonH-ITS/jsonfiles/main/countries-2026.json";
+        public Command LoadLibraryCommand { get; }
+
         // Create properties using private variables and public getters and setters
         private bool _isLoading = true;
         public bool IsLoading
@@ -50,6 +54,12 @@ namespace WorldExplorer
                     OnPropertyChanged();
                 }
             }
+        }
+
+        // CountryViewModel constructor
+        public CountryViewModel()
+        {
+            LoadLibraryCommand = new Command(async () => await LoadLibraryAsync(LibraryUrl, "Countries"));
         }
 
         // OnPropertyChanged method
