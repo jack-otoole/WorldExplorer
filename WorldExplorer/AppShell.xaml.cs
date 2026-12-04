@@ -11,6 +11,7 @@
             Routing.RegisterRoute(nameof(CompareCountries), typeof(CompareCountries));
             Routing.RegisterRoute(nameof(FavouriteCountries), typeof(FavouriteCountries));
             Routing.RegisterRoute(nameof(CountryQuiz), typeof(CountryQuiz));
+            Routing.RegisterRoute(nameof(Settings), typeof(Settings));
         }
     }
 }

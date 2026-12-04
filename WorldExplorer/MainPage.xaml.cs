@@ -28,6 +28,10 @@
         {
             await Navigation.PushAsync(new CountryQuiz());
         }
+        async void SettingsButtonClicked(object sender, EventArgs e)
+        {
+            await Navigation.PushAsync(new Settings());
+        }
 
         // When the back button is clicked this page should pop back up
         async void OnBackButtonClicked(object sender, EventArgs e)

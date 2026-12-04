@@ -38,6 +38,10 @@
                 Text="Country Quiz"
                 Clicked="CountryQuizButtonClicked"
                 Margin="50,0,50,30"/>
+            <Button
+                Text="Settings"
+                Clicked="SettingsButtonClicked"
+                Margin="50,0,50,30"/>
         </VerticalStackLayout>
     </ScrollView>
 </ContentPage>
