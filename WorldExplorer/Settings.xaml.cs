@@ -6,4 +6,12 @@ public partial class Settings : ContentPage
 	{
 		InitializeComponent();
 	}
+
+    private void DarkMode_Toggled(object sender, ToggledEventArgs e)
+    {
+        if(DarkModeSwitch.IsToggled == true)
+            Application.Current.UserAppTheme = AppTheme.Dark;
+        else
+            Application.Current.UserAppTheme = AppTheme.Light;
+    }
 }

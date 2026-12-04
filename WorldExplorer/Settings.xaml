@@ -22,11 +22,13 @@
                        Margin="0,50,0,0"
                        Grid.Row="0"
                        Grid.Column="0"/>
-                <Switch IsToggled="False"
+                <Switch x:Name="DarkModeSwitch"
+                        IsToggled="False"
                         VerticalOptions="Center"
                         Margin="30,50,0,0"
                         Grid.Row="0"
-                        Grid.Column="1"/>
+                        Grid.Column="1"
+                        Toggled="DarkMode_Toggled"/>
                 <Label Text="Quiz Question Count"
                        VerticalOptions="Center"
                        HorizontalOptions="End"
