@@ -5,4 +5,10 @@
              Title="Settings">
     <Label Text="This is the Settings page. Content will be added soon, this is just here to test navigation at the minute"
        HorizontalTextAlignment="Center"/>
+
+    <!-- Settings to include:
+        - Toggle light / dark mode
+        - Quiz question count (set to 10 by default)
+        - Default sorting order
+    -->
 </ContentPage>
