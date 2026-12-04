@@ -3,12 +3,55 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="WorldExplorer.Settings"
              Title="Settings">
-    <Label Text="This is the Settings page. Content will be added soon, this is just here to test navigation at the minute"
-       HorizontalTextAlignment="Center"/>
 
     <!-- Settings to include:
         - Toggle light / dark mode
-        - Quiz question count (set to 10 by default)
+        - Quiz question count (set to 10 by default, can be between 1 and 30)
         - Default sorting order
     -->
+
+    <ScrollView>
+        <VerticalStackLayout Padding="30">
+            <Grid ColumnDefinitions="*, *"
+                  RowDefinitions="Auto, Auto, Auto"
+                  RowSpacing="50"
+                  ColumnSpacing="10">
+                <Label Text="Dark Mode"
+                       VerticalOptions="Center"
+                       HorizontalOptions="End"
+                       Margin="0,50,0,0"
+                       Grid.Row="0"
+                       Grid.Column="0"/>
+                <Switch IsToggled="False"
+                        VerticalOptions="Center"
+                        Margin="30,50,0,0"
+                        Grid.Row="0"
+                        Grid.Column="1"/>
+                <Label Text="Quiz Question Count"
+                       VerticalOptions="Center"
+                       HorizontalOptions="End"
+                       Grid.Row="1"
+                       Grid.Column="0"/>
+                <Entry Placeholder=""
+                       Keyboard="Numeric"
+                       Margin="30,0,0,0"
+                       Grid.Row="1"
+                       Grid.Column="1"/>
+                <Label Text="Default Sorting Order"
+                       VerticalOptions="Center"
+                       HorizontalOptions="End"
+                       Grid.Row="2"
+                       Grid.Column="0"/>
+                <Picker Margin="30,0,0,0"
+                        Grid.Row="2"
+                        Grid.Column="1">
+                    <Picker.Items>
+                        <x:String>Alphabetical</x:String>
+                        <x:String>Land Size</x:String>
+                        <x:String>Population Size</x:String>
+                    </Picker.Items>
+                </Picker>
+            </Grid>
+        </VerticalStackLayout>
+    </ScrollView>
 </ContentPage>
