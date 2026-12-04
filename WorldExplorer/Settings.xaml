@@ -34,7 +34,7 @@
                        HorizontalOptions="End"
                        Grid.Row="1"
                        Grid.Column="0"/>
-                <Entry Placeholder=""
+                <Entry Placeholder="10"
                        Keyboard="Numeric"
                        Margin="30,0,0,0"
                        Grid.Row="1"
