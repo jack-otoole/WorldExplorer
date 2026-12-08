@@ -2,6 +2,7 @@
 // Source: https://raw.githubusercontent.com/DonH-ITS/jsonfiles/main/countries-2026.json
 
 using System.Text.Json.Serialization;
+
 namespace WorldExplorer
 {
     public class Name
