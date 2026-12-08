@@ -2,10 +2,10 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="WorldExplorer.ListOfCountries"
+             xmlns:local="clr-namespace:WorldExplorer"
+             x:DataType="local:CountryViewModel"
              Title="List of Countries">
-    <Label Text="This is the List of Countries page. Content will be added soon, this is just here to test navigation at the minute"
-           HorizontalTextAlignment="Center"/>
-    
+
     <!--
     Once this page is finished, it should:
         - Display a horizontal scrollable list of countries, containing the flag and the country name
@@ -14,5 +14,33 @@
         - When a country is selected, it should display a full screen detail page for the selected country
         - Allow users to favourite a country, which will then be stored in Favourite Countries
     -->
-    
+
+    <Grid Padding="30"
+          RowDefinitions="Auto, Auto, Auto, *"
+          RowSpacing="10">
+        <VerticalStackLayout Grid.Row="0" Spacing="4">
+            <ActivityIndicator IsRunning="{Binding IsLoading}"
+                               IsVisible="{Binding IsLoading}"/>
+            <Label Text="{Binding ErrorMessage}"
+                   TextColor="Red"
+                   HorizontalOptions="Center"/>
+        </VerticalStackLayout>
+
+        <CollectionView Grid.Row="1">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="local:Countries">
+                    <Grid Padding="10"
+                          VerticalOptions="Center"
+                          ColumnDefinitions="*, 55">
+                        <VerticalStackLayout Padding="10">
+                            <Label Text="Flag"
+                                   Grid.Column="0"/>
+                            <Label Text="{Binding Name.Common}"
+                                   Grid.Column="1"/>
+                        </VerticalStackLayout>
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
 </ContentPage>
