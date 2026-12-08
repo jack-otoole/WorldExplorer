@@ -1,5 +1,6 @@
 ﻿using System.Collections.ObjectModel;
 using System.ComponentModel;
+using System.Net.Http.Json;
 using System.Runtime.CompilerServices;
 using System.Text.Json;
 
@@ -7,13 +8,12 @@ namespace WorldExplorer
 {
     public class CountryViewModel : INotifyPropertyChanged
     {
-        // Create PropertyChangedEventHandler and HttpClient objects
+        // Create PropertyChangedEventHandler object
         public event PropertyChangedEventHandler PropertyChanged;
-        private static readonly HttpClient _httpClient = new HttpClient();
 
-        // Create string LibraryUrl and Command LoadLibraryCommand
-        private const string LibraryUrl = "https://raw.githubusercontent.com/DonH-ITS/jsonfiles/main/countries-2026.json";
-        public Command LoadLibraryCommand { get; }
+        // Create HttpClient and JsonSerializerOptions objects
+        private readonly HttpClient _httpClient;
+        private readonly JsonSerializerOptions _serializerOptions;
 
         // Create properties using private variables and public getters and setters
         private bool _isLoading = true;
@@ -59,7 +59,12 @@ namespace WorldExplorer
         // CountryViewModel constructor
         public CountryViewModel()
         {
-            LoadLibraryCommand = new Command(async () => await LoadLibraryAsync(LibraryUrl, "Countries"));
+            // Declare _httpClient and _serializerOptions
+            _httpClient = new HttpClient();
+            _serializerOptions = new JsonSerializerOptions
+            {
+                PropertyNameCaseInsensitive = true
+            };
         }
 
         // OnPropertyChanged method
@@ -69,17 +74,20 @@ namespace WorldExplorer
         }
 
         // async LoadLibraryAsync method
-        private async Task LoadLibraryAsync(string url, string libraryName)
+        private async Task LoadLibraryAsync(string libraryName)
         {
+            //Create URL string
+            string url = "https://raw.githubusercontent.com/DonH-ITS/jsonfiles/main/countries-2026.json";
+
             // Set default values for the properties
             IsLoading = true;
             ErrorMessage = "";
             ApiText = "";
 
-            // Using 'try' to prevent the program from crashing when an internet connection can not be found
+            // Using try/catch to prevent the program from crashing when an internet connection can not be found
             try
             {
-                string fileName = Path.Combine(FileSystem.Current.AppDataDirectory, libraryName + ".json");
+                string fileName = Path.Combine(FileSystem.Current.AppDataDirectory, "Countries.json");
 
                 // Use file if it exists
                 if (File.Exists(fileName))
@@ -101,8 +109,9 @@ namespace WorldExplorer
                     }
                 }
             }
-            catch (Exception error)
+            catch(Exception error)
             {
+                // Throw error message
                 ErrorMessage = error.Message;
                 return;
             }
