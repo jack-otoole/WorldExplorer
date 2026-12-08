@@ -1,45 +1,90 @@
 ﻿// This class will represent data taken from an external JSON country list
 // Source: https://raw.githubusercontent.com/DonH-ITS/jsonfiles/main/countries-2026.json
 
+using System.Text.Json.Serialization;
 namespace WorldExplorer
 {
     public class Name
     {
-        public string common { get; set; }
-        public string official { get; set; }
+        [JsonPropertyName("common")]
+        public string Common { get; set; }
+
+        [JsonPropertyName("official")]
+        public string Official { get; set; }
     }
 
     public class Flags
     {
-        public string png { get; set; }
-        public string svg { get; set; }
+        [JsonPropertyName("png")]
+        public string PNG { get; set; }
+
+        [JsonPropertyName("svg")]
+        public string SVG { get; set; }
     }
 
     public class Currencies
     {
-        public string code { get; set; }
-        public string name { get; set; }
-        public string symbol { get; set; }
+        [JsonPropertyName("code")]
+        public string Code { get; set; }
+
+        [JsonPropertyName("name")]
+        public string Name { get; set; }
+
+        [JsonPropertyName("symbol")]
+        public string Symbol { get; set; }
     }
 
     public class Countries
     {
-        public string cca2 { get; set; }
-        public string cca3 { get; set; }
-        public Name name { get; set; }
-        public List<string> capital { get; set; }
-        public string region { get; set; }
-        public string subregion { get; set; }
-        public string population { get; set; }
-        public int area { get; set; }
-        public Flags flags { get; set; }
-        public List<string> languages { get; set; }
-        public List<Currencies> currencies { get; set; }
-        public List<string> borders { get; set; }
-        public List<string> continents { get; set; }
-        public List<int> latlng { get; set; }
-        public bool landlocked { get; set; }
-        public bool sovereign { get; set; }
-        public bool unMember { get; set; }
+        [JsonPropertyName("cca2")]
+        public string CCA2 { get; set; }
+
+        [JsonPropertyName("cca3")]
+        public string CCA3 { get; set; }
+
+        [JsonPropertyName("name")]
+        public Name Name { get; set; }
+
+        [JsonPropertyName("capital")]
+        public List<string> Capital { get; set; }
+
+        [JsonPropertyName("region")]
+        public string Region { get; set; }
+
+        [JsonPropertyName("subregion")]
+        public string Subregion { get; set; }
+
+        [JsonPropertyName("population")]
+        public string Population { get; set; }
+
+        [JsonPropertyName("area")]
+        public int Area { get; set; }
+
+        [JsonPropertyName("flags")]
+        public Flags Flags { get; set; }
+
+        [JsonPropertyName("languages")]
+        public List<string> Languages { get; set; }
+
+        [JsonPropertyName("currencies")]
+        public List<Currencies> Currencies { get; set; }
+
+        [JsonPropertyName("borders")]
+        public List<string> Borders { get; set; }
+
+        [JsonPropertyName("continents")]
+        public List<string> Continents { get; set; }
+
+        [JsonPropertyName("latlng")]
+        public List<int> Latlng { get; set; }
+
+        [JsonPropertyName("landlocked")]
+        public bool Landlocked { get; set; }
+
+        [JsonPropertyName("sovereign")]
+        public bool Sovereign { get; set; }
+
+        [JsonPropertyName("unMember")]
+        public bool UNMember { get; set; }
     }
 }
