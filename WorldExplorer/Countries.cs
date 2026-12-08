@@ -6,6 +6,7 @@ namespace WorldExplorer
 {
     public class Name
     {
+        //JsonPropertyName allows the class to fetch JSON items regardless of naming convention
         [JsonPropertyName("common")]
         public string Common { get; set; }
 
