@@ -8,6 +8,9 @@ namespace WorldExplorer
 {
     public class CountryViewModel : INotifyPropertyChanged
     {
+        // Create ObservableCollection object
+        private ObservableCollection<Countries> _countryList = new();
+
         // Create PropertyChangedEventHandler object
         public event PropertyChangedEventHandler PropertyChanged;
 
@@ -16,6 +19,19 @@ namespace WorldExplorer
         private readonly JsonSerializerOptions _serializerOptions;
 
         // Create properties using private variables and public getters and setters
+        public ObservableCollection<Countries> CountryList
+        {
+            get => _countryList;
+            set
+            {
+                if (_countryList != value)
+                {
+                    _countryList = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+
         private bool _isLoading = true;
         public bool IsLoading
         {
@@ -93,6 +109,7 @@ namespace WorldExplorer
                 if (File.Exists(fileName))
                 {
                     string text = await File.ReadAllTextAsync(fileName);
+                     CountryList = JsonSerializer.Deserialize<ObservableCollection<Countries>>(text);
                 }
                 else
                 {
@@ -103,6 +120,7 @@ namespace WorldExplorer
                     if (response.IsSuccessStatusCode)
                     {
                         string text = await response.Content.ReadAsStringAsync();
+                        CountryList = JsonSerializer.Deserialize<ObservableCollection<Countries>>(text);
 
                         // Create local cache of the downloaded file
                         await File.WriteAllTextAsync(fileName, text);

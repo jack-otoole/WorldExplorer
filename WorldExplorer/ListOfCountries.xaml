@@ -26,19 +26,16 @@
                    HorizontalOptions="Center"/>
         </VerticalStackLayout>
 
-        <CollectionView Grid.Row="1">
+        <CollectionView Grid.Row="1"
+                        ItemsSource="{Binding CountryList}">
             <CollectionView.ItemTemplate>
                 <DataTemplate x:DataType="local:Countries">
-                    <Grid Padding="10"
-                          VerticalOptions="Center"
-                          ColumnDefinitions="*, 55">
-                        <VerticalStackLayout Padding="10">
-                            <Label Text="Flag"
-                                   Grid.Column="0"/>
-                            <Label Text="{Binding Name.Common}"
-                                   Grid.Column="1"/>
-                        </VerticalStackLayout>
-                    </Grid>
+                    <VerticalStackLayout Padding="10">
+                        <Label Text="Flag"
+                               Grid.Column="0"/>
+                        <Label Text="{Binding Name.Common}"
+                               Grid.Column="1"/>
+                    </VerticalStackLayout>
                 </DataTemplate>
             </CollectionView.ItemTemplate>
         </CollectionView>
