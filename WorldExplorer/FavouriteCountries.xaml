@@ -5,13 +5,6 @@
              xmlns:local="clr-namespace:WorldExplorer"
              x:DataType="local:CountryViewModel"
              Title="Favourite Countries">
-
-    <!--
-    Once this page is finished, it should:
-        - Display a horizontal scrollable list of countries very similar to List of Countries
-        - When a country is selected, it should display a full screen detail page for the selected country
-    -->
-
     <Grid Padding="30"
       RowDefinitions="Auto, Auto, Auto, *"
       RowSpacing="10">
